@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Binary Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e13;
+      --surface: #111720;
+      --border: #1e2d3d;
+      --accent: #00e5ff;
+      --accent-dim: rgba(0, 229, 255, 0.08);
+      --accent-glow: rgba(0, 229, 255, 0.18);
+      --text: #cdd9e5;
+      --text-muted: #637589;
+      --heading: #e6edf3;
+      --tag-bg: #0d2233;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 56px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0d2233, #00374d);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 20px;
+      color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow), inset 0 0 12px rgba(0,229,255,0.05);
+      flex-shrink: 0;
+    }
+    .header-text h1 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 600;
+      color: var(--heading);
+      letter-spacing: -0.5px;
+    }
+    .header-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .section {
+      margin-bottom: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .section:hover { border-color: rgba(0,229,255,0.25); }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--accent-dim);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--tag-bg);
+      border: 1px solid rgba(0,229,255,0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .section-header h2 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+      letter-spacing: 0.2px;
+    }
+    .section-body {
+      padding: 20px 24px;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .section-body a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,229,255,0.3);
+      transition: border-color 0.2s;
+    }
+    .section-body a:hover { border-color: var(--accent); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(0,229,255,0.06);
+      border: 1px solid rgba(0,229,255,0.2);
+      color: var(--accent);
+      margin-top: 10px;
+    }
+    .badge::before { content: '●'; font-size: 8px; }
+    footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer span { color: var(--accent); }
+    @media (max-width: 500px) {
+      .wrap { padding: 36px 16px 72px; }
+      .section-body { padding: 16px 18px; }
+      .section-header { padding: 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="app-icon">01</div>
+      <div class="header-text">
+        <h1>Binary Calculator</h1>
+        <p>privacy-policy · last updated: May 1, 2026</p>
+      </div>
+    </header>
+
+    <div class="intro">
+      This Privacy Policy applies to the <strong style="color:var(--accent)">Binary Calculator</strong> app
+      (Android application, package: <strong style="color:var(--accent)">com.sojeebacademy.binarycalculator</strong>).
+      This page informs you of our policies regarding the collection, use, and disclosure
+      of information when you use this app. By using the app, you agree to this policy.
+    </div>
+
+    <!-- 1 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Information We Collect</h2>
+      </div>
+      <div class="section-body">
+        This app does <strong style="color:var(--heading)">not</strong> collect, store, or share any personal
+        information. No data is transmitted to any external server. All calculations are
+        performed entirely on your local device. No usage data, analytics, crash logs,
+        device identifiers, or any other information is gathered at any point.
+        <br /><br />
+        <span class="badge">No data collected or transmitted</span>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>How We Use Information</h2>
+      </div>
+      <div class="section-body">
+        Since no personal information is collected, we do not use, process, sell,
+        rent, or share any user data with third parties for any purpose whatsoever,
+        including advertising, analytics, or profiling.
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Permissions</h2>
+      </div>
+      <div class="section-body">
+        The app requests only the permissions strictly necessary to function.
+        No sensitive permissions are used — this includes camera, microphone,
+        contacts, location, storage, phone state, or any other sensitive device feature.
+        You will never be prompted for access to sensitive device resources.
+        <br /><br />
+        <span class="badge">Minimal permissions only</span>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Third-Party Services</h2>
+      </div>
+      <div class="section-body">
+        This app does not integrate any third-party SDKs, advertising networks,
+        analytics services, or tracking libraries. No data is shared with or sold
+        to any third party. There are no in-app purchases or payment processors.
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Data Retention &amp; Security</h2>
+      </div>
+      <div class="section-body">
+        As no personal data is collected, there is no data retained on our end.
+        All app data (such as calculation history, if any) exists solely on
+        your device and can be cleared at any time by uninstalling the app or
+        clearing app data via your device settings.
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Children's Privacy</h2>
+      </div>
+      <div class="section-body">
+        This app is not directed at children under the age of 13. We do not
+        knowingly collect personal data from children under 13. If you are a
+        parent or guardian and believe your child has provided personal information
+        through this app, please contact us immediately so we can take appropriate action.
+        This app complies with the Children's Online Privacy Protection Act (COPPA).
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>User Rights</h2>
+      </div>
+      <div class="section-body">
+        Since no personal data is collected or stored by us, there is no personal
+        data to access, correct, export, or delete from our systems. You may uninstall
+        the app at any time to remove all locally stored app data from your device.
+        Users in the European Economic Area (EEA) and other regions with data protection
+        laws retain all rights afforded to them under applicable law.
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <div class="section-body">
+        We may update this Privacy Policy from time to time. Any changes will be
+        reflected by updating the "Last updated" date at the top of this page.
+        We encourage you to review this policy periodically. Continued use of the
+        app after any modification constitutes your acceptance of the revised policy.
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <h2>Contact</h2>
+      </div>
+      <div class="section-body">
+        If you have any questions, concerns, or requests regarding this Privacy Policy
+        or the app's data practices, please contact us at:<br /><br />
+        <a href="mailto:sojeebacademy@gmail.com">sojeebacademy@gmail.com</a>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 Binary Calculator · All rights reserved</div>
+      <div>com.<span>sojeebacademy</span>.binarycalculator</div>
+    </footer>
+
+  </div>
+</body>
+</html>
